@@ -10,6 +10,12 @@
 <ol>
   <li>link</li>
   </ol>
+<% if flash[:notice] %>
+  <p class="notice"><%= flash[:notice] %></p>
+<% end %>
+<% if flash[:alert] %>
+  <p class="alert"><%= flash[:alert] %></p>
+<% end %>
 <%= yield %>
 
 </body>

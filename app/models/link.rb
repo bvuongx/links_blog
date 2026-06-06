@@ -1,2 +1,4 @@
 class Link < ActiveRecord::Base
-  end
+  validates :Title, presence: true
+  validates :URL, presence: true
+end
