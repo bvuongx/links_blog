@@ -9,4 +9,4 @@
 
 # Make sure your secret_key_base is kept private
 # if you're sharing your code publicly.
-LinksBlog::Application.config.secret_key_base = '2c42641ea98081969113accb5acbcf740ca051e6bdb8fedf8b3d58df65a13c3bd39763cfe38b23cd2f224a3834fb7fe7a5fed15a5f2e4e122e856f5f66487c83'
+LinksBlog::Application.config.secret_key_base = ENV.fetch('SECRET_KEY_BASE') { raise 'SECRET_KEY_BASE environment variable must be set' }
