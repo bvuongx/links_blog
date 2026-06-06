@@ -4,7 +4,6 @@ class LinksController < ApplicationController
   # GET /links
   # GET /links.json
   def index
-    @links = Link.all
     @links = Link.order('created_at DESC')
   end
 
