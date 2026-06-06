@@ -32,7 +32,10 @@ class LinksController < ApplicationController
         format.html { redirect_to @link, notice: 'Link was successfully created.' }
         format.json { render action: 'show', status: :created, location: @link }
       else
-        format.html { render action: 'new' }
+        format.html do
+          flash.now[:alert] = 'Link could not be created. Please fix the errors below.'
+          render action: 'new'
+        end
         format.json { render json: @link.errors, status: :unprocessable_entity }
       end
     end
@@ -46,7 +49,10 @@ class LinksController < ApplicationController
         format.html { redirect_to @link, notice: 'Link was successfully updated.' }
         format.json { head :no_content }
       else
-        format.html { render action: 'edit' }
+        format.html do
+          flash.now[:alert] = 'Link could not be updated. Please fix the errors below.'
+          render action: 'edit'
+        end
         format.json { render json: @link.errors, status: :unprocessable_entity }
       end
     end
@@ -55,10 +61,16 @@ class LinksController < ApplicationController
   # DELETE /links/1
   # DELETE /links/1.json
   def destroy
-    @link.destroy
-    respond_to do |format|
-      format.html { redirect_to links_url }
-      format.json { head :no_content }
+    if @link.destroy
+      respond_to do |format|
+        format.html { redirect_to links_url, notice: 'Link was successfully deleted.' }
+        format.json { head :no_content }
+      end
+    else
+      respond_to do |format|
+        format.html { redirect_to links_url, alert: 'Link could not be deleted.' }
+        format.json { render json: @link.errors, status: :unprocessable_entity }
+      end
     end
   end
 
