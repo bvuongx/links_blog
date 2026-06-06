@@ -1,24 +1,8 @@
 <p id="notice"><%= notice %></p>
 
-<p>
-  <strong>Date:</strong>
-  <%= @link.Date %>
-</p>
-
-<p>
-  <strong>Title:</strong>
-  <%= @link.Title %>
-</p>
-
-<p>
-  <strong>Description:</strong>
-  <%= @link.Description %>
-</p>
-
-<p>
-  <strong>Url:</strong>
-  <%= @link.URL %>
-</p>
+<% LinksHelper::LINK_FIELDS.each do |field| %>
+  <%= display_link_detail(@link, field) %>
+<% end %>
 
 <%= link_to 'Edit', edit_link_path(@link) %> |
 <%= link_to 'Back', links_path %>
