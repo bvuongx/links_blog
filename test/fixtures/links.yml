@@ -1,13 +1,13 @@
 # Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
 
 one:
-  Date: 2013-07-11 14:57:45
+  Date: "2000-01-01 14:57:45"
   Title: MyString
   Description: MyText
-  URL: MyText
+  URL: http://example.com
 
 two:
-  Date: 2013-07-11 14:57:45
-  Title: MyString
-  Description: MyText
-  URL: MyText
+  Date: "2000-01-01 15:00:00"
+  Title: AnotherString
+  Description: AnotherText
+  URL: http://example.org
